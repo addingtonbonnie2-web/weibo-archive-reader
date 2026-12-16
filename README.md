@@ -18,15 +18,11 @@
 |---|---|---|
 | 0 | `0-环境检查.bat` | 检查 Python 和依赖是否已安装（可选） |
 | 1 | `1-安装依赖.bat` | 安装 flask / pillow / jieba |
-| 2 | `2-生成示例数据.bat` | 生成 20 条假数据，先看界面 |
+| 2 | `2-生成示例数据.bat` | 生成 60 条假数据，先看界面 |
 | 3 | `3-启动阅读器.bat` | 启动服务并打开浏览器 |
 
 > 没装 Python？到 <https://www.python.org/downloads/> 下载 3.9 以上版本，
 > 安装时勾选 "Add python.exe to PATH"。
-
-> 想把这份代码放到自己的 GitHub 仓库？在网页上新建一个空仓库，然后
-> `git init && git add -A && git commit -m init && git push` 就行。
-> 仓库里没有附自动上传脚本：发布是一次性动作，不必每个下载的人都跟着做一遍。
 
 命令行等价操作：
 
@@ -46,7 +42,7 @@ python run.py
 
 ![主题切换](docs/screenshots/theme-switch.gif)
 
-时间线：卡片排版，图片按原比例显示，右侧是年份/月份导航之外的固定侧栏。
+时间线：卡片排版，图片按原比例显示；左侧是固定导航栏（时间线、收藏、那年今日……）。
 
 ![时间线](docs/screenshots/timeline.jpg)
 
@@ -112,7 +108,7 @@ python run.py
 
 - `download_comment = 1` 会让抓取明显变慢（每条微博都要多请求一次）；只想先看正文可以先关掉
 - `incremental_mode = 1` 建议开启，第二次跑只补新增，不会重抓整库
-- `cookie` 会过期，实测大约 3 天。典型症状是爬虫反复打印 `Expecting value: line 1 column 1 (char 0)`：不是数据坏了，是未登录时接口返回整页 HTML，解析失败。重新复制一次 Cookie 即可（想先确认，请求 `https://m.weibo.cn/api/config`，看到 `"login":false` 就是过期了）
+- `cookie` 会过期，通常几天内就会失效。典型症状是爬虫反复打印 `Expecting value: line 1 column 1 (char 0)`：不是数据坏了，是未登录时接口返回整页 HTML，解析失败。重新复制一次 Cookie 即可（想先确认，请求 `https://m.weibo.cn/api/config`，看到 `"login":false` 就是过期了）
 - 账号目录名可能是昵称也可能是 uid（`user_id_as_folder_name` 控制），阅读器两种都认
 
 不想装爬虫也行：只要 `weibo.db` 里有 `user` / `weibo` / `comments` / `reposts` 四张表，
@@ -125,13 +121,13 @@ python run.py
 
 ## 为什么仓库里没有表情图
 
-微博的表情图是新浪的版权素材，打包进仓库属于侵权，所以本仓库只提供抓取脚本：
+微博的表情图是新浪的版权素材，不适合打包进仓库，所以本仓库只提供抓取脚本：
 
 ```bash
 python tools/fetch_emoji.py --wid <一条能正常显示表情的微博ID>
 ```
 
-`data/`、`*.db`、`config.py` 也不在仓库里。除了版权，还因为那里存着别人的微博正文。
+`data/`、`*.db`、`config.py` 也不在仓库里：那里的数据库存着你归档的微博正文、昵称等个人数据。
 `.gitignore` 已经把这些都排除，正常提交不会带上。
 
 ## 用 AI 助手帮你部署
@@ -188,8 +184,8 @@ weibo-archive-reader/
 ## 已知限制
 
 - 微博历史联名表情（小黄人、复仇者联盟、星球大战等）网页端已停止渲染，抓不到地址，见上文「为什么仓库里没有表情图」
-- 本地没有存下来的图片，页面会把微博的图床地址直接写进 `<img>`，由浏览器去新浪加载；要完全离线，得先跑抓图脚本
-- “炸号”账号的微博在网页端不可见，需要账号本人的登录态才能补全
+- 本地没有存下来的图片，页面会把微博的图床地址直接写进 `<img>`，由浏览器去新浪加载；要完全离线，得先用 weibo-crawler 把图片下载到本地（本仓库不含抓图功能）
+- 被平台封禁的账号，其微博在网页端不可见，需要账号本人的登录态才能补全
 - 依赖 weibo-crawler 的库结构，上游改表需要同步调整
 
 ## 致谢

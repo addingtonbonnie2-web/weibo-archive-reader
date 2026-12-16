@@ -23,7 +23,7 @@
 ```bash
 cd <仓库目录>
 pip install -r requirements.txt
-python tools/make_demo_db.py      # 生成 data/weibo.db，20 条假数据
+python tools/make_demo_db.py      # 生成 data/weibo.db，60 条假数据
 python tools/make_theme_gif.py    # 重新生成主题切换动图（需 Chrome/Edge）
 python run.py                     # 监听 127.0.0.1:5055
 ```
@@ -67,7 +67,6 @@ source, attitudes_count, retweet_id, ...)`、`comments(...)`、`reposts(...)`。
 | `ModuleNotFoundError: flask` | 没装依赖，跑 `pip install -r requirements.txt` |
 | 页面空白、没有卡片 | `DATA_DIR` 里没有 `weibo.db`，先跑 `tools/make_demo_db.py` |
 | 端口被占用 | 改 `config.py` 里的 `PORT` |
-| `Failed to connect to github.com:443 over proxy 127.0.0.1` | git 配了代理但代理没启动。看 `git config --global --get http.proxy`，用 `git config --global --unset http.proxy` 和 `--unset https.proxy` 清掉，或先把代理软件打开 |
 | 控制台中文乱码 | 终端编码不是 GBK / UTF-8，Windows 下用 `chcp 936` 或 `chcp 65001` |
 | 图片全是“图片未下载” | `DATA_ROOT` 没配，或目录名与 `user.nick_name` 不一致 |
 | 爬虫反复报 `Expecting value: line 1 column 1 (char 0)` | Cookie 过期。未登录时 `m.weibo.cn` 回的是 HTML 不是 JSON，所以 `response.json()` 抛这个错。请求 `https://m.weibo.cn/api/config` 验证：`data.login` 为 `false` 即过期，重新取 Cookie 填回 `config.json` |
